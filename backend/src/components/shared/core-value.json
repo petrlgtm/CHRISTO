@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_shared_core_values",
+  "info": {
+    "displayName": "Core Value",
+    "icon": "heart",
+    "description": "Ministry core value"
+  },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text", "required": true }
+  }
+}

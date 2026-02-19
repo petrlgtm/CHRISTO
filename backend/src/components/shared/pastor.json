@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_shared_pastors",
+  "info": {
+    "displayName": "Pastor",
+    "icon": "user",
+    "description": "Pastor/leader info for a branch"
+  },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "role": { "type": "string", "default": "Pastor" },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] }
+  }
+}

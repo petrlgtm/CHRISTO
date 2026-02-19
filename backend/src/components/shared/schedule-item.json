@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_shared_schedule_items",
+  "info": {
+    "displayName": "Schedule Item",
+    "icon": "clock",
+    "description": "A day/time schedule entry"
+  },
+  "attributes": {
+    "day": { "type": "string", "required": true },
+    "time": { "type": "string", "required": true },
+    "details": { "type": "string" }
+  }
+}

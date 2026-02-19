@@ -1,0 +1,60 @@
+{
+  "kind": "collectionType",
+  "collectionName": "services",
+  "info": {
+    "singularName": "service",
+    "pluralName": "services",
+    "displayName": "Service",
+    "description": "Church service types (Sunday, Discipleship, etc.)"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "shortDesc": {
+      "type": "text"
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "schedule": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.schedule-item"
+    },
+    "branchSchedules": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.branch-schedule"
+    },
+    "cellLocations": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.cell-location"
+    },
+    "highlights": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.highlight"
+    },
+    "scripture": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.scripture"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "prayer_requests",
+  "info": {
+    "singularName": "prayer-request",
+    "pluralName": "prayer-requests",
+    "displayName": "Prayer Request",
+    "description": "Submitted prayer requests from the website"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "email"
+    },
+    "request": {
+      "type": "text",
+      "required": true
+    },
+    "isPrivate": {
+      "type": "boolean",
+      "default": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["new", "prayed", "archived"],
+      "default": "new"
+    }
+  }
+}

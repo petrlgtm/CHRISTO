@@ -1,0 +1,17 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea
+.vscode
+
+# Root node_modules (Google Generative AI)
+node_modules/
+
+# Env files with secrets
+.env
+.env.local
+
+# Claude
+.claude/

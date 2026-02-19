@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_shared_cell_locations",
+  "info": {
+    "displayName": "Cell Location",
+    "icon": "mapPin",
+    "description": "Home cell meeting location"
+  },
+  "attributes": {
+    "area": { "type": "string", "required": true },
+    "city": { "type": "string" },
+    "day": { "type": "string", "required": true },
+    "time": { "type": "string", "required": true },
+    "leader": { "type": "string" },
+    "contact": { "type": "string" }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "singleType",
+  "collectionName": "statements_of_faith",
+  "info": {
+    "singularName": "statement-of-faith",
+    "pluralName": "statement-of-faiths",
+    "displayName": "Statement of Faith",
+    "description": "Ordered list of belief statements"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "beliefs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.belief"
+    }
+  }
+}

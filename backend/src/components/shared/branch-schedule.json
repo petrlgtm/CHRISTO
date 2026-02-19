@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_shared_branch_schedules",
+  "info": {
+    "displayName": "Branch Schedule",
+    "icon": "calendar",
+    "description": "Service schedule per branch"
+  },
+  "attributes": {
+    "branchName": { "type": "string", "required": true },
+    "city": { "type": "string" },
+    "times": { "type": "string", "required": true }
+  }
+}

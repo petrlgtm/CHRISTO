@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_shared_beliefs",
+  "info": {
+    "displayName": "Belief",
+    "icon": "book",
+    "description": "Statement of faith item"
+  },
+  "attributes": {
+    "order": { "type": "integer", "required": true },
+    "text": { "type": "text", "required": true }
+  }
+}

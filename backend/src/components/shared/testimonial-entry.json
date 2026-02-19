@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_shared_testimonial_entries",
+  "info": {
+    "displayName": "Testimonial Entry",
+    "icon": "quote",
+    "description": "A single testimonial"
+  },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "text": { "type": "text", "required": true }
+  }
+}

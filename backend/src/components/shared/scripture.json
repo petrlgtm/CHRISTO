@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_shared_scriptures",
+  "info": {
+    "displayName": "Scripture",
+    "icon": "book",
+    "description": "Bible verse reference"
+  },
+  "attributes": {
+    "text": { "type": "text", "required": true },
+    "ref": { "type": "string", "required": true }
+  }
+}

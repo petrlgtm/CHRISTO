@@ -1,0 +1,61 @@
+{
+  "kind": "collectionType",
+  "collectionName": "church_events",
+  "info": {
+    "singularName": "church-event",
+    "pluralName": "church-events",
+    "displayName": "Church Event",
+    "description": "Ministry events and conferences"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "date": {
+      "type": "string",
+      "required": true
+    },
+    "time": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "Marriage & Family",
+        "Special Service",
+        "Women's Conference",
+        "Anniversary",
+        "Conference",
+        "Family",
+        "Men's Conference",
+        "Youth",
+        "Other"
+      ],
+      "required": true
+    }
+  }
+}
