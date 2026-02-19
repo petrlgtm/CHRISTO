@@ -21,7 +21,6 @@ export default [
       origin: [
         'http://localhost:5173',
         'http://localhost:3000',
-        'https://ptr234.github.io',
         'https://petrlgtm.github.io',
         'https://christo-production.up.railway.app',
       ],
