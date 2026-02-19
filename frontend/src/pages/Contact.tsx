@@ -1,11 +1,13 @@
 import { useState, lazy, Suspense } from "react";
 import { MapPin, Phone, Mail, Clock, CheckCircle, Send, MessageCircle, Facebook, Youtube, Instagram } from "lucide-react";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
+import { useSiteSettings } from "../hooks/useSiteSettings";
 
 const LocationMap = lazy(() => import("../components/LocationMap"));
 
 
 export default function Contact() {
+  const { data: settings } = useSiteSettings();
   const [submitted, setSubmitted] = useState(false);
   const formRef = useScrollAnimation<HTMLDivElement>();
 
@@ -91,27 +93,27 @@ export default function Contact() {
                   We're always happy to help. Reach out through any of these channels.
                 </p>
 
-                <a href="https://maps.google.com/?q=Mabirizi+Complex+Kampala+Road+Kampala+Uganda" target="_blank" rel="noopener noreferrer" className="contact-split-info-item" style={{ textDecoration: "none", color: "inherit" }}>
+                <a href={`https://maps.google.com/?q=${encodeURIComponent(settings.address)}`} target="_blank" rel="noopener noreferrer" className="contact-split-info-item" style={{ textDecoration: "none", color: "inherit" }}>
                   <div className="contact-split-info-icon"><MapPin size={20} /></div>
                   <div>
                     <h4>Our Address</h4>
-                    <p>Mabirizi Complex Level 5, Kampala Road, Kampala Uganda</p>
+                    <p>{settings.address}</p>
                   </div>
                 </a>
 
-                <a href="tel:+256392177825" className="contact-split-info-item" style={{ textDecoration: "none", color: "inherit" }}>
+                <a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="contact-split-info-item" style={{ textDecoration: "none", color: "inherit" }}>
                   <div className="contact-split-info-icon"><Phone size={20} /></div>
                   <div>
                     <h4>Phone</h4>
-                    <p>+256 39 2177825</p>
+                    <p>{settings.phone}</p>
                   </div>
                 </a>
 
-                <a href="mailto:info@christsheart.org" className="contact-split-info-item" style={{ textDecoration: "none", color: "inherit" }}>
+                <a href={`mailto:${settings.email}`} className="contact-split-info-item" style={{ textDecoration: "none", color: "inherit" }}>
                   <div className="contact-split-info-icon"><Mail size={20} /></div>
                   <div>
                     <h4>Email</h4>
-                    <p>info@christsheart.org</p>
+                    <p>{settings.email}</p>
                   </div>
                 </a>
 
@@ -119,14 +121,14 @@ export default function Contact() {
                   <div className="contact-split-info-icon"><Clock size={20} /></div>
                   <div>
                     <h4>Office Hours</h4>
-                    <p>Mon - Fri: 8am - 5pm | Sat: 9am - 1pm</p>
+                    <p>{settings.officeHours}</p>
                   </div>
                 </div>
 
                 <div className="contact-social-row">
-                  <a href="https://www.facebook.com/ChristsHeartMinistries/" target="_blank" rel="noopener noreferrer" className="contact-social-btn" aria-label="Facebook"><Facebook size={18} /></a>
-                  <a href="https://www.youtube.com/@ChristsHeart" target="_blank" rel="noopener noreferrer" className="contact-social-btn" aria-label="YouTube"><Youtube size={18} /></a>
-                  <a href="https://www.instagram.com/christsheartministries/" target="_blank" rel="noopener noreferrer" className="contact-social-btn" aria-label="Instagram"><Instagram size={18} /></a>
+                  <a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer" className="contact-social-btn" aria-label="Facebook"><Facebook size={18} /></a>
+                  <a href={settings.youtubeUrl} target="_blank" rel="noopener noreferrer" className="contact-social-btn" aria-label="YouTube"><Youtube size={18} /></a>
+                  <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer" className="contact-social-btn" aria-label="Instagram"><Instagram size={18} /></a>
                 </div>
               </div>
             </div>
@@ -136,7 +138,7 @@ export default function Contact() {
           <div style={{ marginTop: "3rem", borderRadius: "var(--radius-2xl)", overflow: "hidden" }}>
             <Suspense fallback={<div style={{ height: "300px", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--purple-50)", borderRadius: "var(--radius-2xl)", color: "var(--text-light)" }}>Loading map...</div>}>
               <LocationMap
-                address="Mabirizi Complex, Kampala Road, Kampala, Uganda"
+                address={settings.address}
                 label="Christ's Heart Ministries International"
                 height="300px"
                 zoom={16}

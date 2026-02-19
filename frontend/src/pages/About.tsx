@@ -1,10 +1,11 @@
 import { Heart, BookOpen, Globe, Users, Flame } from "lucide-react";
 import { statementOfFaith } from "../data/faith";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
+import { useAboutPage } from "../hooks/useAboutPage";
 import OptimizedImage from "../components/OptimizedImage";
 import { IMAGES, ALL_IMAGES } from "../utils/imageFallbacks";
 
-const galleryImages = [
+const fallbackGalleryImages = [
   { src: IMAGES.gallery[0], alt: "Church worship service" },
   { src: IMAGES.gallery[1], alt: "Community gathering" },
   { src: IMAGES.gallery[2], alt: "Church celebration" },
@@ -14,16 +15,19 @@ const galleryImages = [
   { src: IMAGES.gallery[6], alt: "Choir worship" },
 ];
 
-const timelineEvents = [
-  { year: "2007", text: "Christ's Heart Ministries founded by Apostle Isaiah and Rev. Deborah Mbuga in Mukono, Uganda." },
-  { year: "2010", text: "Grew from a small gathering into a congregation that established the first satellite branches." },
-  { year: "2014", text: "Expanded presence across Uganda with a focus on youth and community outreach." },
-  { year: "2018", text: "International expansion begins with branches in Kenya, Tanzania, and South Sudan." },
-  { year: "2022", text: "Continued international growth with major community impact programs launched." },
-  { year: "2025", text: "Ongoing growth and development, including plans for a new worship center for the CHMI family." },
-];
-
 export default function About() {
+  const { data: aboutData } = useAboutPage();
+  const timelineEvents = aboutData.timeline.length > 0 ? aboutData.timeline : [
+    { year: "2007", text: "Christ's Heart Ministries founded by Apostle Isaiah and Rev. Deborah Mbuga in Mukono, Uganda." },
+    { year: "2010", text: "Grew from a small gathering into a congregation that established the first satellite branches." },
+    { year: "2014", text: "Expanded presence across Uganda with a focus on youth and community outreach." },
+    { year: "2018", text: "International expansion begins with branches in Kenya, Tanzania, and South Sudan." },
+    { year: "2022", text: "Continued international growth with major community impact programs launched." },
+    { year: "2025", text: "Ongoing growth and development, including plans for a new worship center for the CHMI family." },
+  ];
+  const galleryImages = aboutData.galleryImages.length > 0
+    ? aboutData.galleryImages.map((src, i) => ({ src, alt: fallbackGalleryImages[i]?.alt || "Church life" }))
+    : fallbackGalleryImages;
   const historyRef = useScrollAnimation<HTMLDivElement>();
   const ourStoryRef = useScrollAnimation<HTMLDivElement>();
   const purposeRef = useScrollAnimation<HTMLDivElement>();
@@ -228,8 +232,7 @@ export default function About() {
                   <h3 style={{ fontFamily: "var(--font-body)", fontSize: "1.15rem", fontWeight: 700 }}>Our Vision</h3>
                 </div>
                 <p style={{ color: "var(--gray-600)", lineHeight: 1.8 }}>
-                  Raising an Apostolic Generation that walks in divine authority, power, and purpose,
-                  impacting nations through the tangible manifestation of God's power.
+                  {aboutData.vision}
                 </p>
               </div>
               {/* Mission second */}
@@ -249,8 +252,7 @@ export default function About() {
                   <h3 style={{ fontFamily: "var(--font-body)", fontSize: "1.15rem", fontWeight: 700 }}>Our Mission</h3>
                 </div>
                 <p style={{ color: "var(--gray-600)", lineHeight: 1.8 }}>
-                  To seek and save all who are lost in sin, building the Body of Christ through
-                  transformative worship, teaching, and community outreach across Uganda and the world.
+                  {aboutData.mission}
                 </p>
               </div>
             </div>

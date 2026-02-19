@@ -16,64 +16,15 @@ import {
 } from "lucide-react";
 import { ALL_IMAGES, APOSTLE_ISAIAH } from "../utils/imageFallbacks";
 import { useYouTubeMusic, type MusicTrack } from "../hooks/useYouTubeMusic";
+import { useResources, type Resource } from "../hooks/useResources";
 
-interface Resource {
-  id: string;
-  title: string;
-  author: string;
-  type: "book" | "pdf";
-  description: string;
-  image: string;
-  year: string;
-  pages: string;
-}
-
-const resources: Resource[] = [
-  {
-    id: "walking-in-divine-authority",
-    title: "Walking in Divine Authority",
-    author: "Apostle Isaiah Mbuga",
-    type: "book",
-    description:
-      "A powerful teaching on the believer's authority in Christ. Apostle Isaiah unpacks the spiritual principles that enable every Christian to operate in divine power, healing, and deliverance — not just the clergy, but every member of the Body of Christ.",
-    image: APOSTLE_ISAIAH.preaching,
-    year: "2024",
-    pages: "148 pages",
-  },
-  {
-    id: "raising-apostolic-generation",
-    title: "Raising an Apostolic Generation",
-    author: "Apostle Isaiah Mbuga",
-    type: "book",
-    description:
-      "The foundational text behind the CHMI vision. This book explores the call to raise a generation of believers who are active carriers of the apostolic mandate, equipped to transform their cities and nations through the power of God.",
-    image: ALL_IMAGES[4],
-    year: "2022",
-    pages: "192 pages",
-  },
-  {
-    id: "prayer-of-the-consecrated",
-    title: "The Prayer of the Consecrated",
-    author: "Rev. Deborah Mbuga",
-    type: "pdf",
-    description:
-      "A practical guide to consecrated prayer drawn from years of leading the Gerenge Prayer Camp. Rev. Deborah shares prayer patterns, declarations, and biblical foundations for a life of deep intercession and spiritual warfare.",
-    image: ALL_IMAGES[6],
-    year: "2023",
-    pages: "64 pages",
-  },
-  {
-    id: "covenant-of-the-home",
-    title: "Covenant of the Home",
-    author: "Apostle Isaiah & Rev. Deborah Mbuga",
-    type: "book",
-    description:
-      "A marriage and family resource for building a God-centred home. Covers God's design for marriage, practical communication principles, raising children in faith, and establishing the home as a place of spiritual authority.",
-    image: APOSTLE_ISAIAH.couple,
-    year: "2021",
-    pages: "120 pages",
-  },
-];
+// Fallback images for resources that come from Strapi without images
+const resourceImageFallbacks: Record<string, string> = {
+  "walking-in-divine-authority": APOSTLE_ISAIAH.preaching,
+  "raising-apostolic-generation": ALL_IMAGES[4],
+  "prayer-of-the-consecrated": ALL_IMAGES[6],
+  "covenant-of-the-home": APOSTLE_ISAIAH.couple,
+};
 
 const mediaLinks = [
   {
@@ -109,6 +60,7 @@ function formatDate(dateStr: string) {
 }
 
 export default function Resources() {
+  const { data: resources } = useResources();
   const { tracks, loading, error } = useYouTubeMusic();
   const [nowPlaying, setNowPlaying] = useState<MusicTrack | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -444,7 +396,7 @@ export default function Resources() {
                   }}
                 >
                   <img
-                    src={res.image}
+                    src={res.image || resourceImageFallbacks[res.id] || ALL_IMAGES[0]}
                     alt={res.title}
                     style={{
                       width: "100%",
