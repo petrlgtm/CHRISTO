@@ -22,6 +22,8 @@ export default [
         'http://localhost:5173',
         'http://localhost:3000',
         'https://ptr234.github.io',
+        'https://petrlgtm.github.io',
+        'https://christo-production.up.railway.app',
       ],
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'],
       headers: ['Content-Type', 'Authorization', 'Origin', 'Accept'],
